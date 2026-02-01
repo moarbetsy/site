@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CKO Kickboxing - About Us</title>
+    <meta
+      name="description"
+      content="Learn the story behind CKO Kickboxing—high-energy, bag-based kickboxing classes built to empower every body. Book a free class and start your journey."
+    />
+    <meta name="robots" content="index,follow" />
+
+    <!-- No 404 favicon (inline data URI) -->
+    <link
+      rel="icon"
+      sizes="any"
+      href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23000"/><text x="50%25" y="54%25" text-anchor="middle" font-size="30" font-family="Arial" fill="%23facc15" font-weight="700">CKO</text></svg>'
+    />
+    <link
+      rel="shortcut icon"
+      href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23000"/><text x="50%25" y="54%25" text-anchor="middle" font-size="30" font-family="Arial" fill="%23facc15" font-weight="700">CKO</text></svg>'
+    />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="CKO Kickboxing - About Us" />
+    <meta
+      property="og:description"
+      content="Learn the story behind CKO Kickboxing—high-energy, bag-based kickboxing classes built to empower every body. Book a free class and start your journey."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      :root {
+        --black: #000000;
+        --zinc-950: #09090b;
+        --zinc-900: #18181b;
+        --zinc-800: #27272a;
+        --zinc-700: #3f3f46;
+        --zinc-600: #52525b;
+        --zinc-500: #71717a;
+        --zinc-400: #a1a1aa;
+        --zinc-300: #d4d4d8;
+        --zinc-200: #e4e4e7;
+        --white: #ffffff;
+
+        --yellow-400: #facc15;
+        --yellow-300: #fde047;
+
+        --border-white-5: rgba(255, 255, 255, 0.05);
+        --border-white-10: rgba(255, 255, 255, 0.1);
+
+        --radius-sm: 0.125rem; /* ~ Tailwind rounded-sm */
+        --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      }
+
+      /* Base */
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--black);
+        color: var(--zinc-200);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      main {
+        flex: 1;
+      }
+
+      ::selection {
+        background: var(--yellow-400);
+        color: #000;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--zinc-950);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--zinc-800);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--yellow-400);
+      }
+
+      /* Focus */
+      :focus-visible {
+        outline: 2px solid var(--yellow-400);
+        outline-offset: 2px;
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        left: 0.75rem;
+        top: 0.75rem;
+        padding: 0.75rem 1rem;
+        transform: translateY(-200%);
+        transition: transform 150ms ease; /* transform-only */
+        z-index: 10000;
+        background-color: var(--yellow-400);
+        color: #000;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .skip-link:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid var(--white);
+      }
+
+      /* Layout helpers */
+      .container {
+        max-width: 80rem; /* ~ max-w-7xl */
+        margin: 0 auto;
+        padding: 0 1.5rem; /* px-6 */
+      }
+
+      /* NAV */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.9);
+        border-bottom: 1px solid var(--border-white-5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .nav__inner {
+        height: 5rem; /* h-20 */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .brand__cko {
+        font-size: 1.5rem; /* text-2xl */
+        font-weight: 700;
+        font-style: italic;
+        letter-spacing: -0.05em; /* tracking-tighter-ish */
+        color: var(--white);
+      }
+      .brand__sub {
+        font-size: 0.75rem; /* text-xs */
+        font-weight: 600;
+        letter-spacing: 0.12em; /* tracking-widest */
+        text-transform: uppercase;
+        color: var(--yellow-400);
+        margin-top: 0.25rem;
+      }
+
+      .nav__menu {
+        display: none;
+        align-items: center;
+        gap: 2rem; /* space-x-8 */
+      }
+      .navlink {
+        font-size: 0.75rem; /* text-xs */
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--zinc-200);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .navlink:hover {
+        color: var(--yellow-400);
+      }
+      .navlink--active {
+        color: var(--yellow-400);
+      }
+
+      .nav__right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn-cta {
+        display: none;
+        background: var(--yellow-400);
+        color: #000;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.75rem 1.5rem;
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .btn-cta:hover {
+        background: var(--yellow-300);
+      }
+
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: transparent;
+        border: 0;
+        color: var(--white);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+      }
+      .menu-btn:hover {
+        color: var(--yellow-400);
+      }
+      .menu-btn svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        pointer-events: none;
+      }
+
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 300ms ease; /* opacity-only */
+      }
+      .backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-menu {
+        position: absolute;
+        top: 5rem; /* below nav */
+        left: 0;
+        width: 100%;
+        background: var(--zinc-950);
+        border-bottom: 1px solid var(--zinc-800);
+        z-index: 50;
+        box-shadow: var(--shadow-2xl);
+        display: none;
+      }
+      .mobile-menu.is-open {
+        display: block;
+      }
+      .mobile-menu__inner {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .mobile-link {
+        font-size: 0.875rem; /* text-sm */
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--white);
+        padding: 0.5rem 0;
+        border-radius: var(--radius-sm);
+      }
+      .mobile-link--active {
+        color: var(--yellow-400);
+      }
+
+      .mobile-cta {
+        margin-top: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 0.75rem 0;
+        background: var(--yellow-400);
+        color: #000;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .mobile-cta:hover {
+        background: var(--yellow-300);
+      }
+
+      /* Header */
+      .hero {
+        padding-top: 10rem; /* pt-40 */
+        padding-bottom: 5rem; /* pb-20 */
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        border-bottom: 1px solid var(--zinc-900);
+        background: rgba(9, 9, 11, 0.5);
+      }
+      .hero__inner {
+        max-width: 56rem; /* ~ max-w-4xl-ish */
+        margin: 0 auto;
+        text-align: center;
+      }
+      .hero__title {
+        margin: 0 0 1.5rem;
+        font-weight: 600;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: -0.05em;
+        font-size: 3rem; /* text-5xl */
+        line-height: 1;
+      }
+      .hero__title span {
+        color: var(--yellow-400);
+      }
+      .hero__lead {
+        margin: 0 auto;
+        max-width: 42rem; /* max-w-2xl */
+        font-size: 1.125rem;
+        line-height: 1.75;
+        color: var(--zinc-400);
+        font-weight: 300;
+      }
+
+      /* Section: history/mission */
+      .section {
+        padding: 6rem 1.5rem; /* py-24 px-6 */
+        background: var(--black);
+      }
+      .two-col {
+        max-width: 80rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem; /* gap-16 */
+        align-items: start;
+      }
+
+      .stack-12 {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+      .block {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .kicker__line {
+        height: 1px;
+        width: 2rem;
+        background: var(--yellow-400);
+      }
+      .kicker__text {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--yellow-400);
+      }
+      .h2 {
+        margin: 0;
+        font-size: 1.875rem; /* text-3xl */
+        font-weight: 600;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .p {
+        margin: 0;
+        color: var(--zinc-400);
+        line-height: 1.75;
+        font-weight: 300;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--zinc-900);
+      }
+      .stat__num {
+        display: block;
+        font-size: 2.25rem; /* ~ text-4xl */
+        font-weight: 600;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.25rem;
+      }
+      .stat__label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--zinc-500);
+      }
+
+      /* Images */
+      .visuals {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .img-card {
+        border: 1px solid var(--zinc-800);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--zinc-900);
+      }
+      .img-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.9;
+        transform: scale(1);
+        transition: transform 700ms ease-out, opacity 700ms ease-out; /* allowed */
+        display: block;
+      }
+      .img-card:hover img {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      .img-wide {
+        aspect-ratio: 4 / 3;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .img-square {
+        aspect-ratio: 1 / 1;
+      }
+
+      .stat-box {
+        border: 1px solid var(--zinc-800);
+        border-radius: var(--radius-sm);
+        background: var(--zinc-950);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .stat-box__title {
+        color: var(--white);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .stat-box__sub {
+        margin-top: 0.25rem;
+        color: var(--zinc-600);
+        font-size: 0.625rem; /* text-[10px] */
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .icon-lg {
+        width: 2.5rem;
+        height: 2.5rem;
+        color: var(--yellow-400);
+        margin-bottom: 1rem;
+      }
+
+      /* Values */
+      .values {
+        background: var(--zinc-950);
+        border-top: 1px solid var(--zinc-900);
+        border-bottom: 1px solid var(--zinc-900);
+        padding: 5rem 0; /* py-20 */
+      }
+      .values__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .value {
+        cursor: default;
+      }
+      .value__iconWrap {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 999px;
+        background: var(--zinc-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        transition: transform 300ms ease; /* transform-only */
+      }
+      .value:hover .value__iconWrap {
+        transform: scale(1.1);
+        background: var(--yellow-400); /* instant change (no transition on bg) */
+      }
+      .value__icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: var(--white);
+      }
+      .value:hover .value__icon {
+        color: #000;
+      }
+      .value__h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .value__p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.75;
+        color: var(--zinc-500);
+      }
+
+      /* Booking */
+      .book {
+        background: var(--zinc-950);
+        position: relative;
+        overflow: hidden;
+        padding: 6rem 0;
+      }
+      .book__topline {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(250, 204, 21, 0.2),
+          transparent
+        );
+      }
+      .book__inner {
+        max-width: 42rem; /* max-w-2xl */
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        position: relative;
+        z-index: 1;
+      }
+      .book__center {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .kickerBlock {
+        display: block;
+        color: var(--yellow-400);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .book__h2 {
+        margin: 0 0 1rem;
+        font-size: 2.25rem; /* text-4xl */
+        font-weight: 600;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .book__p {
+        margin: 0;
+        color: var(--zinc-400);
+        font-size: 1.125rem;
+        font-weight: 300;
+      }
+
+      .form {
+        background: rgba(39, 39, 42, 0.5); /* ~ zinc-900/50 */
+        border: 1px solid var(--zinc-800);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-2xl);
+        padding: 2rem;
+      }
+      .form__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .field label {
+        display: block;
+        font-size: 0.625rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--zinc-500);
+        margin-bottom: 0.5rem;
+      }
+      .input,
+      select {
+        width: 100%;
+        background: var(--zinc-950);
+        border: 1px solid var(--zinc-800);
+        color: var(--zinc-200);
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        outline: none;
+      }
+      .input::placeholder {
+        color: var(--zinc-600);
+      }
+      .input:focus,
+      select:focus {
+        border-color: rgba(250, 204, 21, 0.5);
+        box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.5);
+      }
+      .selectWrap {
+        position: relative;
+      }
+      .selectWrap select {
+        appearance: none;
+      }
+      .selectWrap .chev {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1rem;
+        height: 1rem;
+        color: var(--zinc-500);
+        pointer-events: none;
+      }
+
+      .submit {
+        width: 100%;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: var(--yellow-400);
+        color: #000;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .submit:hover {
+        background: var(--yellow-300);
+      }
+      .fineprint {
+        text-align: center;
+        color: var(--zinc-600);
+        font-size: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--black);
+        border-top: 1px solid var(--border-white-5);
+        padding-top: 5rem;
+        padding-bottom: 2.5rem;
+        margin-top: auto;
+      }
+      .footer__top {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+      .footer__h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        color: var(--yellow-400);
+      }
+      .footer__btn {
+        border: 1px solid var(--zinc-600);
+        background: transparent;
+        color: var(--white);
+        padding: 0.5rem 1.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+      }
+      .footer__btn:hover {
+        border-color: var(--yellow-400);
+        color: var(--yellow-400);
+      }
+
+      .footer__corp {
+        text-align: right;
+      }
+      .footer__corp span {
+        display: block;
+        color: var(--zinc-500);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+      .footer__corp a {
+        display: block;
+        color: var(--zinc-300);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 300;
+      }
+      .footer__corp a:hover {
+        color: var(--white);
+      }
+
+      .footer__bar {
+        border-top: 1px solid var(--border-white-10);
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .footer__brand {
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-style: italic;
+        letter-spacing: -0.05em;
+        color: var(--white);
+      }
+      .footer__links {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .footer__links a {
+        font-size: 0.625rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--zinc-500);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+      }
+      .footer__links a:hover {
+        color: var(--white);
+      }
+
+      .social {
+        display: flex;
+        gap: 1rem;
+      }
+      .social a {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 999px;
+        background: var(--zinc-900);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--zinc-400);
+        text-decoration: none;
+      }
+      .social a:hover {
+        background: var(--zinc-800);
+        color: var(--white);
+      }
+      .social svg {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+
+      .copyright {
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--zinc-700);
+        font-size: 0.625rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* Responsive */
+      @media (min-width: 768px) {
+        .nav__menu {
+          display: flex;
+        }
+        .btn-cta {
+          display: inline-flex;
+        }
+        .menu-btn {
+          display: none;
+        }
+        .hero__title {
+          font-size: 4.5rem; /* md:text-7xl-ish */
+        }
+        .hero__lead {
+          font-size: 1.25rem;
+        }
+        .values__grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .form {
+          padding: 2.5rem;
+        }
+        .form__grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .footer__top {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
+        .footer__bar {
+          flex-direction: row;
+        }
+        .copyright {
+          text-align: left;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .two-col {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="nav" aria-label="Primary">
+      <div class="container">
+        <div class="nav__inner">
+          <a class="brand" href="#" aria-label="CKO Kickboxing Home">
+            <span class="brand__cko">CKO</span>
+            <span class="brand__sub">Kickboxing</span>
+          </a>
+
+          <div class="nav__menu" aria-label="Desktop">
+            <a class="navlink" href="#">Home</a>
+            <a class="navlink navlink--active" href="#" aria-current="page">About</a>
+            <a class="navlink" href="#">Classes</a>
+            <a class="navlink" href="#">Franchise</a>
+          </div>
+
+          <div class="nav__right">
+            <button
+              id="mobile-menu-btn"
+              class="menu-btn"
+              type="button"
+              aria-label="Open menu"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+            >
+              <svg
+                id="icon-menu"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+
+              <svg
+                id="icon-close"
+                class="hidden"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+
+            <a class="btn-cta" href="#book">Book Class</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-backdrop" class="backdrop" aria-hidden="true"></div>
+
+      <div
+        id="mobile-menu"
+        class="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <div class="mobile-menu__inner">
+          <a class="mobile-link" href="#">Home</a>
+          <a class="mobile-link mobile-link--active" href="#" aria-current="page">About</a>
+          <a class="mobile-link" href="#">Classes</a>
+          <a class="mobile-link" href="#">Franchise</a>
+          <a class="mobile-cta" href="#book">Book Class</a>
+        </div>
+      </div>
+
+      <noscript>
+        <div style="border-top: 1px solid #18181b; background: #09090b;">
+          <div class="container" style="padding-top: 1rem; padding-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a class="navlink" href="#">Home</a>
+            <a class="navlink navlink--active" href="#" aria-current="page">About</a>
+            <a class="navlink" href="#">Classes</a>
+            <a class="navlink" href="#">Franchise</a>
+            <a class="btn-cta" href="#book" style="display: inline-flex;">Book Class</a>
+          </div>
+        </div>
+      </noscript>
+    </nav>
+
+    <main id="main-content">
+      <header class="hero">
+        <div class="hero__inner">
+          <h1 class="hero__title">Our <span>Story</span></h1>
+          <p class="hero__lead">
+            Founded on the belief that fitness should be engaging, empowering, and effective. We
+            ditched the treadmills for heavy bags and created a community.
+          </p>
+        </div>
+      </header>
+
+      <section class="section" aria-label="History and mission">
+        <div class="two-col">
+          <div class="stack-12">
+            <div class="block">
+              <div class="kicker">
+                <div class="kicker__line"></div>
+                <span class="kicker__text">The Beginning</span>
+              </div>
+              <h2 class="h2">More Than Just A Gym</h2>
+              <p class="p">
+                It started in Hoboken, NJ, with a simple idea: take the intensity of a fighter's
+                workout and make it accessible to everyone. No sparring, no getting hit—just the
+                results. We wanted to create a place where people could relieve stress, burn fat,
+                and feel like a champion, regardless of their fitness level.
+              </p>
+            </div>
+
+            <div class="block">
+              <div class="kicker">
+                <div class="kicker__line"></div>
+                <span class="kicker__text">Our Mission</span>
+              </div>
+              <h2 class="h2">Empowering Every Body</h2>
+              <p class="p">
+                At CKO, you're not a number. You're part of a family. Our mission is to provide an
+                inclusive environment where you can work at your own pace on your own heavy bag. We
+                combine resistance training with high-intensity cardio to deliver a full-body
+                workout that transforms lives.
+              </p>
+            </div>
+
+            <div class="stats">
+              <div>
+                <span class="stat__num">25+</span>
+                <span class="stat__label">Years of Fitness</span>
+              </div>
+              <div>
+                <span class="stat__num">100k+</span>
+                <span class="stat__label">Lives Changed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visuals">
+            <div class="img-card img-wide">
+              <img
+                alt="CKO Kickboxing gym interior with heavy bags"
+                src="https://i.ibb.co/0VZVLQgz/cko-new-banner-22.jpg"
+                width="800"
+                height="600"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="grid-2">
+              <div class="img-card img-square">
+                <img
+                  alt="Boxing gloves and training equipment"
+                  src="https://i.ibb.co/xtDQMgVY/home-section-1.jpg"
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="stat-box" aria-label="Rated number one fat burning workout">
+                <svg
+                  class="icon-lg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89l1.515 8.526-5-3-5 3 1.515-8.526"></path>
+                </svg>
+                <div class="stat-box__title">Rated #1</div>
+                <div class="stat-box__sub">Fat Burning Workout</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="values" aria-label="Values">
+        <div class="container">
+          <div class="values__grid">
+            <div class="value">
+              <div class="value__iconWrap">
+                <svg
+                  class="value__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 010 7.75"></path>
+                </svg>
+              </div>
+              <h3 class="value__h3">Community First</h3>
+              <p class="value__p">
+                We build strong relationships. When you walk through our doors, you enter a judgement-free
+                zone designed for support.
+              </p>
+            </div>
+
+            <div class="value">
+              <div class="value__iconWrap" aria-hidden="true">
+                <svg
+                  class="value__icon"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="value__h3">High Energy</h3>
+              <p class="value__p">
+                Our classes are fueled by pumping music and enthusiastic instructors who keep the motivation
+                high from start to finish.
+              </p>
+            </div>
+
+            <div class="value">
+              <div class="value__iconWrap">
+                <svg
+                  class="value__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="value__h3">Real Results</h3>
+              <p class="value__p">
+                We focus on functional fitness. Improve your endurance, strength, and agility with proven
+                kickboxing techniques.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="book" aria-label="Book a free class">
+        <div class="book__topline"></div>
+
+        <div class="book__inner">
+          <div class="book__center">
+            <span class="kickerBlock">Start Your Journey</span>
+            <h2 class="book__h2">Book Your Free Class</h2>
+            <p class="book__p">
+              Fill out the form below to secure your spot. No experience required. Gloves provided.
+            </p>
+          </div>
+
+          <form class="form" action="#" method="post">
+            <div class="form__grid">
+              <div class="field">
+                <label for="firstName">First Name</label>
+                <input
+                  id="firstName"
+                  name="firstName"
+                  class="input"
+                  placeholder="Jane"
+                  type="text"
+                  autocomplete="given-name"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="lastName">Last Name</label>
+                <input
+                  id="lastName"
+                  name="lastName"
+                  class="input"
+                  placeholder="Doe"
+                  type="text"
+                  autocomplete="family-name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form__grid">
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                  id="email"
+                  name="email"
+                  class="input"
+                  placeholder="jane@example.com"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  class="input"
+                  placeholder="(555) 123-4567"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 2rem;">
+              <label for="location">Preferred Location</label>
+              <div class="selectWrap">
+                <select id="location" name="location" required>
+                  <option value="" selected disabled>Select a Club...</option>
+                  <option value="ny-manhattan">New York - Manhattan</option>
+                  <option value="nj-hoboken">New Jersey - Hoboken</option>
+                  <option value="ca-san-diego">California - San Diego</option>
+                </select>
+
+                <svg
+                  class="chev"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <button class="submit" type="submit">
+              Claim Free Class
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <line x1="5" x2="19" y1="12" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <p class="fineprint">
+              By submitting this form, you agree to our Terms of Service and Privacy Policy.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" itemscope itemtype="https://schema.org/WPFooter">
+      <div class="container">
+        <div class="footer__top">
+          <div>
+            <h2 class="footer__h2">Near You</h2>
+            <button class="footer__btn" type="button">Find Class</button>
+          </div>
+
+          <div class="footer__corp">
+            <span>Corporate Office</span>
+            <a href="tel:+18009876543">+1 (800) 987-6543</a>
+          </div>
+        </div>
+
+        <div class="footer__bar">
+          <div class="footer__brand">CKO</div>
+
+          <div class="footer__links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Results</a>
+            <a href="#">Contact</a>
+          </div>
+
+          <div class="social" aria-label="Social links">
+            <a href="#" aria-label="Facebook">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+              </svg>
+            </a>
+
+            <a href="#" aria-label="Instagram">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="copyright">
+          © <time class="copyright-year" datetime="" itemprop="copyrightYear"></time>
+          CKO Kickboxing Holdings, LLC. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- JSON-LD (kept out of head to satisfy "no blocking head scripts") -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "CKO Kickboxing - About Us",
+        "description": "Learn the story behind CKO Kickboxing—high-energy, bag-based kickboxing classes built to empower every body.",
+        "isPartOf": { "@type": "WebSite", "name": "CKO Kickboxing" },
+        "publisher": { "@type": "Organization", "name": "CKO Kickboxing Holdings, LLC" }
+      }
+    </script>
+
+    <script>
+      (() => {
+        "use strict";
+
+        // Year
+        const year = String(new Date().getFullYear());
+        document.querySelectorAll(".copyright-year").forEach((el) => {
+          el.textContent = year;
+          if (el.tagName === "TIME") el.dateTime = year;
+        });
+
+        // Mobile menu (focus trap + scroll lock)
+        const btn = document.getElementById("mobile-menu-btn");
+        const menu = document.getElementById("mobile-menu");
+        const backdrop = document.getElementById("mobile-backdrop");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+
+        if (!btn || !menu || !backdrop) return;
+
+        const FOCUSABLE =
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        let lastActive = null;
+        let prevOverflow = "";
+        let prevPaddingRight = "";
+
+        function getFocusable() {
+          return Array.from(menu.querySelectorAll(FOCUSABLE)).filter(
+            (el) => el.offsetParent !== null
+          );
+        }
+
+        function setIcons(open) {
+          if (!iconMenu || !iconClose) return;
+          iconMenu.classList.toggle("hidden", open);
+          iconClose.classList.toggle("hidden", !open);
+        }
+
+        function setScrollLock(lock) {
+          if (lock) {
+            prevOverflow = document.body.style.overflow;
+            prevPaddingRight = document.body.style.paddingRight;
+
+            const scrollbarWidth =
+              window.innerWidth - document.documentElement.clientWidth;
+            if (scrollbarWidth > 0) {
+              document.body.style.paddingRight = scrollbarWidth + "px";
+            }
+
+            document.body.style.overflow = "hidden";
+          } else {
+            document.body.style.overflow = prevOverflow || "";
+            document.body.style.paddingRight = prevPaddingRight || "";
+          }
+        }
+
+        function setBackgroundInert(isInert) {
+          const main = document.getElementById("main-content");
+          const footer = document.querySelector("footer");
+
+          [main, footer].forEach((node) => {
+            if (!node) return;
+            if ("inert" in node) node.inert = isInert;
+            node.setAttribute("aria-hidden", isInert ? "true" : "false");
+          });
+        }
+
+        function isOpen() {
+          return menu.classList.contains("is-open");
+        }
+
+        function openMenu() {
+          if (isOpen()) return;
+
+          lastActive = document.activeElement;
+
+          menu.classList.add("is-open");
+          backdrop.classList.add("is-open");
+
+          menu.setAttribute("aria-hidden", "false");
+          btn.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-label", "Close menu");
+
+          setIcons(true);
+          setScrollLock(true);
+          setBackgroundInert(true);
+
+          const focusable = getFocusable();
+          requestAnimationFrame(() => (focusable[0] || menu).focus());
+        }
+
+        function closeMenu() {
+          if (!isOpen()) return;
+
+          menu.classList.remove("is-open");
+          backdrop.classList.remove("is-open");
+
+          menu.setAttribute("aria-hidden", "true");
+          btn.setAttribute("aria-expanded", "false");
+          btn.setAttribute("aria-label", "Open menu");
+
+          setIcons(false);
+          setScrollLock(false);
+          setBackgroundInert(false);
+
+          if (lastActive && typeof lastActive.focus === "function") lastActive.focus();
+          else btn.focus();
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          isOpen() ? closeMenu() : openMenu();
+        });
+
+        backdrop.addEventListener("click", closeMenu);
+
+        // Close on link click inside menu
+        menu.addEventListener("click", (e) => {
+          const a = e.target.closest("a[href]");
+          if (a) closeMenu();
+        });
+
+        // Escape + focus trap
+        document.addEventListener("keydown", (e) => {
+          if (!isOpen()) return;
+
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeMenu();
+            return;
+          }
+
+          if (e.key === "Tab") {
+            const focusable = getFocusable();
+            if (focusable.length === 0) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        // Close when switching to desktop
+        window.addEventListener("resize", () => {
+          if (isOpen() && window.matchMedia("(min-width: 768px)").matches) closeMenu();
+        });
+      })();
+    </script>
+  </body>
+</html>
